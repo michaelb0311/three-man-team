@@ -4,16 +4,13 @@ Why this works, and the research behind it.
 
 ---
 
-## Personas Over Labels
+## Roles, Not Backstories
 
-Telling an AI "you are a reviewer" produces generic reviewing behavior. Giving the AI
-a character — a backstory, a set of values, a voice, a specific reason they care about
-the work — activates a richer cluster of behavior.
-
-This is vocabulary routing: precise role framing activates relevant training patterns
-more effectively than abstract job titles. The Reviewer in Three Man Team is not "a code reviewer." They are someone who has seen what happens when corners get cut and will not let it happen again. That framing produces different — better — behavior.
-
-The personas in Three Man Team are defaults. Name them, age them, give them a history that fits your team and your domain. The specificity is the point.
+Each agent gets a name and a clear job: what it owns, what "done" means, where its authority
+ends. Up to v1.4 each role also carried a persona — an age, a career, a war. With current models
+that adds tokens to every spin-up without changing the work: what shapes behavior is the goal,
+the reasons behind it and the completion criteria. Since v1.5 the role files keep the names
+(Arch, Bob, Richard, Hank) and drop the backstories. Rename freely.
 
 ---
 

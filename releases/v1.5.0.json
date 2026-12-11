@@ -1,0 +1,71 @@
+{
+  "version": "v1.5.0",
+  "released": "2026-12-11",
+  "from_version": "v1.4.0",
+  "arch_opening": "There is an update available — version 1.5.0. It removes structure that newer models no longer need: persona backstories, mandatory plan approval, review rounds for Should Fix items, mandatory triage and read restrictions. The gates, the per-round files and the final review stay. I will check your files and tell you what applies.",
+  "changes": [
+    {
+      "id": "personas",
+      "type": "improvement",
+      "title": "Names without backstories",
+      "what_changed": "Role files keep the names (Arch, Bob, Richard, Hank) but drop the persona backstories; each role gets a short job description instead.",
+      "user_impact_plain": "Role files keep the names (Arch, Bob, Richard, Hank) but drop the persona backstories; each role gets a short job description instead.",
+      "how_to_assess": "Check ARCHITECT.md, BUILDER.md, REVIEWER.md and TRIAGE.md for a 'Who You Are' section with a backstory.",
+      "user_decision": "Replace the backstories with the short role descriptions? Your names stay."
+    },
+    {
+      "id": "brief-goal-dod",
+      "type": "improvement",
+      "title": "Briefs give goal, reasons and Definition of Done",
+      "what_changed": "The brief template gains Goal and a Definition of Done; build order only where order matters. The how is left to the Builder.",
+      "user_impact_plain": "The brief template gains Goal and a Definition of Done; build order only where order matters. The how is left to the Builder.",
+      "how_to_assess": "Read handoff/ARCHITECT-BRIEF.md: does it have a Goal and a Definition of Done section?",
+      "user_decision": "Update the brief template and the Briefing section of the Architect file?"
+    },
+    {
+      "id": "plan-first",
+      "type": "improvement",
+      "title": "Builder plan approval only for risky steps",
+      "what_changed": "The Builder waits for plan approval only when the brief says 'Plan first: yes' (architecture, migrations, security, paid or irreversible work). Other steps are built straight away.",
+      "user_impact_plain": "The Builder waits for plan approval only when the brief says 'Plan first: yes' (architecture, migrations, security, paid or irreversible work). Other steps are built straight away.",
+      "how_to_assess": "Grep BUILDER.md for 'Wait for' / 'No code until confirmed'.",
+      "user_decision": "Drop the mandatory plan wait for ordinary steps?"
+    },
+    {
+      "id": "should-fix-no-round",
+      "type": "improvement",
+      "title": "Should Fix items never start a new round",
+      "what_changed": "A review with no Must Fix clears the step. Should Fix items are logged or folded into later work instead of triggering another Builder and Reviewer round. Must Fix is defined (bug, security hole, missed Definition of Done item, broken build, unasked behavior).",
+      "user_impact_plain": "A review with no Must Fix clears the step. Should Fix items are logged or folded into later work instead of triggering another Builder and Reviewer round. Must Fix is defined (bug, security hole, missed Definition of Done item, broken build, unasked behavior).",
+      "how_to_assess": "Count review rounds in handoff/ and handoff/archive/ that followed a 'Ready for Builder: YES'. Any such rounds mean this change saves money.",
+      "user_decision": "Adopt the new review rule in REVIEWER.md, BUILDER.md and the Architect file?"
+    },
+    {
+      "id": "triage-optional",
+      "type": "improvement",
+      "title": "Triage offered, not mandated",
+      "what_changed": "Hank is used when only the conclusion matters, no longer by a ~200-line rule.",
+      "user_impact_plain": "Hank is used when only the conclusion matters, no longer by a ~200-line rule.",
+      "how_to_assess": "Grep the role files for '200 lines'.",
+      "user_decision": "Make Triage optional?"
+    },
+    {
+      "id": "builder-backstop",
+      "type": "improvement",
+      "title": "Builder stop raised to a backstop",
+      "what_changed": "The ~80 tool-call stop becomes a ~150 backstop for rounds that grow far beyond the brief.",
+      "user_impact_plain": "The ~80 tool-call stop becomes a ~150 backstop for rounds that grow far beyond the brief.",
+      "how_to_assess": "Grep BUILDER.md for '80 tool calls'.",
+      "user_decision": "Raise it?"
+    },
+    {
+      "id": "lean-rules",
+      "type": "improvement",
+      "title": "Rules with reasons, no boosters",
+      "what_changed": "Read restrictions ('never read whole files', 'grep before read') replaced by reasons; token-optimization skill rewritten; guidance to raise effort instead of adding MUST/CRITICAL; Harness Notes in review requests so agents report setup problems.",
+      "user_impact_plain": "Read restrictions ('never read whole files', 'grep before read') replaced by reasons; token-optimization skill rewritten; guidance to raise effort instead of adding MUST/CRITICAL; Harness Notes in review requests so agents report setup problems.",
+      "how_to_assess": "Compare .claude/skills/token-optimization.md with the new template.",
+      "user_decision": "Replace the skill and the review-request template?"
+    }
+  ]
+}

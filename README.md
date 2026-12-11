@@ -184,8 +184,8 @@ See [releases](https://github.com/michaelb0311/three-man-team/releases) for what
 
 ## Templates
 
-- `templates/project-folder/` — **Start here.** Named personas (Arch, Bob, Richard, plus Hank for triage), fully written and ready to use. Customize the Who You Are sections and rename to fit your team.
-- `templates/generic/` — Blank slate with `[CUSTOMIZE]` placeholders. Use this if you want to build your own personas from scratch or install globally across all projects.
+- `templates/project-folder/` — **Start here.** Named roles (Arch, Bob, Richard, plus Hank for triage), fully written and ready to use, with the handoff templates. Rename to fit your team.
+- `templates/generic/` — Blank slate with `[CUSTOMIZE]` placeholders. Use this if you want to name the roles yourself or install globally across all projects.
 
 Arch handles renaming during setup — just tell it the new names.
 
