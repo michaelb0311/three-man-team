@@ -13,7 +13,7 @@ Ready for Builder: YES / NO
 - [File:line] — [What is wrong] — [How to fix it]
 
 ## Should Fix
-*Does not block. Fix inline if under 5 minutes, otherwise log to BUILD-LOG.*
+*Does not block and does not start a new round. Architect logs these or folds them into later work.*
 
 - [File:line] — [What is wrong] — [Recommendation]
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.5.0 — 2026-12-11
+
+Unhobbling pass, after "Unhobbling agent harnesses" (claude.dev, 2026-12-08): remove structure that patched older models.
+
+- Change: role files keep the names but drop the persona backstories; METHODOLOGY "Personas Over Labels" becomes "Roles, Not Backstories"
+- Change: briefs give Goal, reasons and a Definition of Done; build order only where it matters
+- Change: Builder plan approval only when the brief says `Plan first: yes`
+- Change: Reviewer is the one check at the end of a round; Must Fix is defined, and Should Fix items never start a new round
+- Change: Triage is offered when only the conclusion matters, not required past ~200 lines
+- Change: Builder ~80 tool-call stop becomes a ~150 backstop
+- Change: read restrictions ("grep before read", "never read whole files", "read only listed files") replaced by reasons; token-optimization skill and session router rewritten
+- Feature: Harness Notes in review requests; Architect fixes role files when agents report the setup got in their way
+- Feature: guidance to raise effort instead of adding MUST/CRITICAL boosters, and to try a stronger Builder model when many first builds fail review
+- Kept: Deploy Gate, one file per round, fresh agents, Advisor, Specialist Reviewer, context hygiene
+
 ## v1.4.0 — 2026-10-18 (fork: michaelb0311/three-man-team)
 
 - Fix: outdated pinned model IDs (`claude-opus-4-7`, `claude-sonnet-4-6`, `claude-haiku-4-5-…`) replaced with the aliases `opus`, `sonnet`, `haiku`, `fable`

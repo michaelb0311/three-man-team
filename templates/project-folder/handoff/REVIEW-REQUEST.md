@@ -17,6 +17,10 @@ Diff range: `[base]..[head]`
 |---|---|---|
 | `path/to/file.ext` | 10-45 | [One sentence: what and why] |
 
+## Definition of Done
+
+[How each item was checked: test command and result, what was run or looked at]
+
 ## Open Questions
 
 [Any uncertainties, decisions Builder made without explicit instruction, things to double-check]
@@ -24,3 +28,7 @@ Diff range: `[base]..[head]`
 ## Known Gaps Logged
 
 [Anything out of scope that was logged to BUILD-LOG instead of fixed]
+
+## Harness Notes
+
+[Optional, one line each: anything in the setup that got in the way — missing file, failing tool, rule that did not fit]

@@ -1,6 +1,11 @@
 {
-  "latest": "v1.4.0",
+  "latest": "v1.5.0",
   "versions": [
+    {
+      "version": "v1.5.0",
+      "released": "2026-12-11",
+      "critical": false
+    },
     {
       "version": "v1.4.0",
       "released": "2026-10-18",

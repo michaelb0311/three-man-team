@@ -1,70 +1,22 @@
 # Token Optimization
 
-## Why This Matters
-
-Token waste compounds. A session that reads 5 files unnecessarily at startup costs
-those tokens on every single session for the life of the project. Over 100 sessions
-that is a significant drain on daily limits and a meaningful cost in paid plans.
-
-Three Man Team addresses token waste structurally — the rules are in CLAUDE.md so they
-fire automatically, not as a reminder you might follow.
-
-## The Five Rules
-
-Built into every Three Man Team session router:
-
-```
-Is this in a skill or memory?   → Trust it. Skip the file read.
-Is this speculative?            → Kill the tool call.
-Can calls run in parallel?      → Parallelize them.
-Output > 20 lines you won't use → Route to subagent.
-About to restate what user said → Delete it.
-```
-
-## RTK — Bash Output Compression
-
-Token optimizer controls how the team thinks, reads, and responds. RTK handles what
-comes back from bash commands.
-
-[RTK](https://github.com/rtk-ai/rtk) is a separate tool that compresses bash command
-output before it hits Claude's context window. Tools like `find`, `ls`, and `grep` can
-return hundreds of lines Claude doesn't need — RTK intercepts that output and compresses
-it, often cutting 50-70% of bash output tokens automatically.
-
-RTK is not part of Three Man Team and we don't manage it. Install it separately if you
-use Claude Code CLI heavily. The combination of RTK (bash layer) + token-optimizer
-(behavior layer) is where the real savings compound.
-
-Install: https://github.com/rtk-ai/rtk
-
-## Grep Before Read
-
-Never read an entire file to find one thing. Grep for the exact string or line number
-first. If you need context around it, use offset and limit on the Read. This single
-rule has the highest impact in active build sessions.
-
-## Role-Scoped Loading
-
-Each role loads only what their job requires:
-- Architect: checkpoint + BUILD-LOG + ARCHITECT-BRIEF
-- Builder: ARCHITECT-BRIEF + relevant reference files only
-- Reviewer: REVIEW-REQUEST-[ID] + the diff + specific files Builder listed
-- Triage: only the source it was given — no project files at all
-
-The full project spec, schema, and flow docs stay on disk until explicitly needed.
-
-## Checkpoint-First
-
-SESSION-CHECKPOINT.md replaces reading BUILD-LOG and the full spec when it is current.
-Architect writes it at the end of every session. It should cover: where we stopped,
-what was decided, what is open, and the exact resume prompt.
+How Three Man Team keeps cost down. These are reasons, not rituals: current models already read
+selectively and check their own work, so the savings come from the shape of the team, not from
+telling each agent what not to read.
 
 ## Cost Scales With Turns × Context
 
-In long agent runs most of the bill is the context being re-read on every turn (cache reads).
-A resumed agent drags every earlier round along — measured on a real project, a Builder resumed
-four times cost about 6× a fresh one for the same work. Start a fresh Builder and Reviewer for
-every round, and stop a Builder that passes ~80 tool calls so a fresh one can take over.
+Most of the bill in long agent runs is the context being re-read on every turn. A resumed agent
+drags every earlier round along — measured on a real project, a Builder resumed four times cost
+about 6× a fresh one for the same work. So: a fresh Builder and Reviewer every round, and a
+handover note when a round grows far beyond what the brief expected.
+
+## Fewer Rounds Beat Cheaper Rounds
+
+A fix round costs a whole Builder run plus a review. The levers that save most:
+- A brief with a clear goal, its reasons and a verifiable Definition of Done.
+- One review at the end of each round, and only Must Fix items start another round.
+- A stronger build model or higher effort when many first builds come back with Must Fix items.
 
 ## One Round, One File
 
@@ -72,31 +24,41 @@ Review requests and feedback are written per round (`REVIEW-FEEDBACK-3-r2.md`), 
 Files that only grow get re-read by every later agent. Finished steps move to `handoff/archive/`
 at the Deploy Gate. The checkpoint stays under 80 lines.
 
-## Triage on Haiku
+## Checkpoint-First
 
-Long logs, test output and search sweeps go to the Triage role on Haiku with low effort. It writes
-a summary of at most 40 lines; the other roles read that, not the raw output.
+A current `SESSION-CHECKPOINT.md` replaces reading BUILD-LOG and the spec at session start. The
+Architect writes it at the end of every session: where we stopped, what was decided, what is open,
+the resume prompt.
 
-## Effort Where It Is Cheap
+## Effort Where It Pays
 
-Raise effort on short, high-leverage runs — the Reviewer. Extra thinking there costs little and
-catches problems a round earlier. Builder runs are long and every extra turn re-reads a large
-context, so the Architect sets Builder effort per round in the brief: `medium` for mechanical
-rounds, `high` for logic rounds.
+Raise effort on short, high-leverage runs — the Reviewer. The Architect sets Builder effort per
+round: `medium` for mechanical rounds, `high` for logic rounds. If work comes back shallow, raise
+effort before adding instructions; boosters like MUST or CRITICAL add cost to every round.
+
+## Triage When Only the Conclusion Matters
+
+Long logs, big test runs and sweeps across many files can go to the Triage role on Haiku, which
+writes a short summary. It is an option, not a rule: if you would read most of the output anyway,
+read it yourself.
 
 ## Architect Context Hygiene
 
 The Architect proposes a fresh session after every Deploy Gate and `/compact` before long rounds.
-Its context is rebuilt in full whenever the prompt cache expires — every wait on a long background
-run — so a lean Architect is the cheapest Architect.
+Its context is rebuilt whenever the prompt cache expires, so a lean Architect is a cheap Architect.
 
 ## Top Model as Advisor, Not as Session
 
-Bring the top model (Fable) in as a separate, one-off agent with a short decision memo — never by
-switching the Architect's session to it. A switch re-caches the whole session at the top price and
-bills every later turn at it. A memo-based Advisor call costs a fraction of that.
+Bring the top model in as a one-off agent with a short decision memo — never by switching the
+Architect's session to it, which re-caches the whole session at the top price.
 
-## CLAUDE.md as Router
+## Lean Instructions
 
-CLAUDE.md should never exceed ~50 lines. It is a routing file, not a knowledge base.
-Every byte in CLAUDE.md costs tokens on every session. Keep it lean.
+CLAUDE.md and the role files are read in every session, so every line costs tokens forever.
+Keep CLAUDE.md a router (~50 lines). Remove rules that patched an old model's weakness; for the
+rules you keep, say when they apply and why. Claude Code's `/doctor prompt-audit` flags candidates.
+
+## RTK — Bash Output Compression
+
+[RTK](https://github.com/rtk-ai/rtk) is a separate tool that compresses bash command output
+before it reaches the context. Not part of Three Man Team; install it separately if you want it.

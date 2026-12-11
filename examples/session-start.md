@@ -21,18 +21,16 @@ Read [your project file], then ARCHITECT.md.
 
 ```
 You are [Builder name] on this project.
-Load token-optimizer skill first.
-Then read BUILDER.md, then ARCHITECT-BRIEF.md.
-Your task is Step [N]. Confirm the brief is complete before writing any code.
+Read BUILDER.md, then handoff/ARCHITECT-BRIEF.md.
+Your task is Step [N], round [ID].
 ```
 
 ## Reviewer Session (Architect spins this up after Builder signals done)
 
 ```
 You are [Reviewer name] on this project.
-Load token-optimizer skill first.
-Then read REVIEWER.md, then REVIEW-REQUEST.md.
-Then read only the files listed in the review request.
+Read REVIEWER.md, then handoff/REVIEW-REQUEST-[ID].md.
+Review the diff `git diff [base]..[head]` against the brief's Definition of Done.
 Write your findings to REVIEW-FEEDBACK.md.
 ```
 
